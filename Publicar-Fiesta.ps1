@@ -1,5 +1,5 @@
 param(
-    [string]$Zip = (Join-Path (Join-Path $env:USERPROFILE "Downloads") "Fiesta-Landing-Figma.zip")
+    [string]$Zip = (Join-Path (Join-Path $env:USERPROFILE "Downloads") "Fiesta-Navidad-Actualizacion.zip")
 )
 $ErrorActionPreference = "Stop"
 Set-Location -LiteralPath $PSScriptRoot
@@ -18,14 +18,14 @@ try {
     $archive.Dispose()
 }
 if ($paths.Count -eq 0 -or $paths -notcontains "src/main.tsx") {
-    throw "El archivo debe ser Fiesta-Landing-Figma.zip."
+    throw "El archivo debe ser Fiesta-Navidad-Actualizacion.zip."
 }
 git --literal-pathspecs add -- @paths
 if ($LASTEXITCODE -ne 0) { throw "No se pudieron preparar los archivos del ZIP." }
 git --literal-pathspecs diff --cached --quiet -- @paths
 $diffResult = $LASTEXITCODE
 if ($diffResult -eq 1) {
-    git --literal-pathspecs commit --only -m "Implementa la carta navidena de Fiesta segun el prototipo aprobado" -- @paths
+    git --literal-pathspecs commit --only -m "Ajusta tipografia, margenes y footer de Fiesta al diseno aprobado" -- @paths
     if ($LASTEXITCODE -ne 0) { throw "Git no pudo crear el commit." }
 } elseif ($diffResult -ne 0) {
     throw "Git no pudo revisar los cambios."
